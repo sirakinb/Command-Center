@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "1",
+      "name": "Daily Acknowledgment Email",
+      "description": "Send acknowledgment email to aki.b@pentridgemedia.com from agentadzo@agentmail.to",
+      "schedule": "50 19 * * *",
+      "command": "npx tsx send-email.ts",
+      "status": "completed",
+      "tags": [
+        "email",
+        "agentmail",
+        "daily"
+      ],
+      "createdAt": "2026-02-01T19:50:00.000Z",
+      "lastRun": "2026-02-02T00:50:00.007Z",
+      "output": "[dotenv@17.2.3] injecting env (1) from .env -- tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild\nEmail sent successfully!\nMessage ID: <0100019c1bd3f2a1-85556549-ed20-45e3-94dc-12a72aa052e9-000000@email.amazonses.com>\nThread ID: 1f0b8dec-81b3-4b2b-b457-6500be605397\n",
+      "duration": 1
+    }
+  ],
+  "stats": {
+    "completedToday": 1,
+    "failedToday": 0,
+    "lastResetDate": "Sun Feb 01 2026"
+  }
+}

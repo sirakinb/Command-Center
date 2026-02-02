@@ -1,0 +1,441 @@
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-medium);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 8px;
+  background: var(--accent-dim);
+  color: var(--accent-primary);
+  letter-spacing: 0.05em;
+}
+
+.conveyorIndicator {
+  width: 120px;
+  height: 4px;
+  background: var(--bg-elevated);
+  position: relative;
+  overflow: hidden;
+}
+
+.conveyorTrack {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--steel-dark) 0px,
+    var(--steel-dark) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.conveyorDot {
+  position: absolute;
+  width: 12px;
+  height: 4px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
+  z-index: 1;
+}
+
+.beltContainer {
+  flex: 1;
+  position: relative;
+  padding: 40px 60px;
+  background:
+    linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-panel) 20%, var(--bg-panel) 80%, var(--bg-dark) 100%);
+  overflow-y: auto;
+}
+
+.railTop,
+.railBottom {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  height: 8px;
+  background: linear-gradient(
+    180deg,
+    var(--steel-mid),
+    var(--steel-dark)
+  );
+  border: 1px solid var(--steel-light);
+  z-index: 10;
+}
+
+.railTop {
+  top: 20px;
+  border-bottom: none;
+}
+
+.railBottom {
+  bottom: 20px;
+  border-top: none;
+  background: linear-gradient(
+    180deg,
+    var(--steel-dark),
+    var(--steel-mid)
+  );
+}
+
+.beltPattern {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 60px;
+  right: 60px;
+  overflow: hidden;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.beltStripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 18px,
+    var(--steel-dark) 18px,
+    var(--steel-dark) 22px,
+    transparent 22px,
+    transparent 40px
+  );
+}
+
+.wheel {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(
+    circle,
+    var(--steel-mid) 0%,
+    var(--steel-dark) 60%,
+    var(--bg-deepest) 100%
+  );
+  border: 3px solid var(--steel-light);
+  border-radius: 50%;
+  z-index: 20;
+}
+
+.wheel[data-position="left"] {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wheel[data-position="right"] {
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wheelSpoke {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--steel-bright);
+  transform: translate(-50%, -50%);
+}
+
+.wheelSpoke[data-angle="60"] {
+  transform: translate(-50%, -50%) rotate(60deg);
+}
+
+.wheelSpoke[data-angle="120"] {
+  transform: translate(-50%, -50%) rotate(120deg);
+}
+
+.jobsTrack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 5;
+}
+
+.jobCard {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.jobCard:hover {
+  border-color: var(--job-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.jobCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--job-color);
+}
+
+.connector {
+  position: absolute;
+  width: 12px;
+  height: 20px;
+  background: var(--steel-mid);
+  border: 1px solid var(--steel-light);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.connector[data-position="left"] {
+  left: -12px;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+}
+
+.connector[data-position="right"] {
+  right: -12px;
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+}
+
+.jobStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+}
+
+.statusLight {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-dark);
+  border: 2px solid var(--job-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--job-color);
+  position: relative;
+  box-shadow: 0 0 16px var(--job-color);
+}
+
+.statusPulse {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--job-color);
+  opacity: 0.5;
+}
+
+.statusLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--job-color);
+}
+
+.jobInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.jobName {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.jobDescription {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.jobMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.schedule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding: 4px 8px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-subtle);
+}
+
+.lastRun,
+.duration {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+.jobActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 100px;
+}
+
+.runButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.runButton:hover {
+  background: var(--accent-primary);
+  color: var(--bg-deepest);
+  box-shadow: 0 0 20px var(--status-running-glow);
+}
+
+.progressBar {
+  width: 100px;
+  height: 6px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--status-running),
+    var(--accent-primary)
+  );
+  box-shadow: 0 0 10px var(--status-running-glow);
+}
+
+.menuContainer {
+  position: relative;
+}
+
+.menuButton {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.menuButton:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  min-width: 140px;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.deleteOption:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: var(--status-failed) !important;
+}
