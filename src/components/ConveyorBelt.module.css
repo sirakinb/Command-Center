@@ -310,10 +310,16 @@
 }
 
 .lastRun,
+.nextRun,
 .duration {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-tertiary);
+}
+
+.nextRun {
+  color: var(--accent-primary);
+  font-weight: 500;
 }
 
 .tags {

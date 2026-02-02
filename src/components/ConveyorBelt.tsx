@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Play, CheckCircle2, XCircle, Clock, MoreVertical, Trash2, RotateCcw } from 'lucide-react';
 import type { Job, JobStatus } from '../types';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow, format } from 'date-fns';
 import styles from './ConveyorBelt.module.css';
 import { useState } from 'react';
 
@@ -108,6 +108,11 @@ export function ConveyorBelt({ jobs, onRunJob, onDeleteJob }: ConveyorBeltProps)
                         <Clock size={12} />
                         {job.schedule}
                       </span>
+                      {job.nextRun && (
+                        <span className={styles.nextRun}>
+                          Next: {format(new Date(job.nextRun), 'MMM d, h:mm a')}
+                        </span>
+                      )}
                       {job.lastRun && (
                         <span className={styles.lastRun}>
                           Last: {formatDistanceToNow(job.lastRun, { addSuffix: true })}
